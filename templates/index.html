@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="../static/styles/styles.css">
+</head>
+<body>
+    {% if result %}
+        <h1>{{ result }}</h1>
+        <a href="{{ url_for('restart')}}"><button>Restart</button></a>
+    {% endif %}
+    <table>
+        {% for i in range(3) %}
+        <tr>
+            {% for j in range(3) %}
+            <td>
+                {% if game[i][j]%}
+                    {{game[i][j]}}
+                {% else %}
+                <a href="{{ url_for('play', row=i, col=j)}}">play {{turn}} here.</a>
+                {% endif %} 
+            </td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+</body> 
+</html>
